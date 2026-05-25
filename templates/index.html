@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>CareerPath AI 🚀</h1>
+
+        <p>Generate your learning roadmap instantly.</p>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="career"
+                   placeholder="Enter Career Goal"
+                   required>
+
+            <button type="submit">Generate Roadmap</button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="card">
+            <h2>Learning Roadmap</h2>
+
+<ol>
+    {% for step in result.roadmap %}
+        <li>{{ step }}</li>
+    {% endfor %}
+</ol>
+
+<h2>YouTube Learning Resources</h2>
+
+<ul>
+    {% for video in result.youtube %}
+
+    <li>
+        <a href="{{ video[1] }}"
+           target="_blank">
+           {{ video[0] }}
+        </a>
+    </li>
+
+    {% endfor %}
+</ul>
+            <h2>Skills to Learn</h2>
+
+            <ul>
+                {% for skill in result.skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+            <h2>Projects to Build</h2>
+
+            <ul>
+                {% for project in result.projects %}
+                    <li>{{ project }}</li>
+                {% endfor %}
+            </ul>
+
+            <h2>Career Tip</h2>
+
+            <p>{{ result.tips }}</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
